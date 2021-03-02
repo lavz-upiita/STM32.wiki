@@ -39,5 +39,24 @@ As is needed to create an interruption every 1ms, you need to tell STM32CubeMX t
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_9.png)
 
 ### Timer encoder mode
+Now it's time to configure timer to read encoder; for this you can choose a timer with at least two channels, or if your encoder's resolution is too high maybe a 32-bit timer is a good idea. For this example, a 360 CPR (counts per revolution) encoder and a dc gear motor (50+801/895:1 gear ratio) were used; so TIM3 ARR value is 36644 because 2\*360\*(50+801/895)=36644.3798, that means there is a resolution of 9.824e-3 degrees for output shaft.
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_10.png)
+
+### PWM generation
+As it was said before, all timers frequency is given by the formula Tf = APBx_CLK/((PSC+1)(ARR+1)); but in PWM Generation ARR register maximum value will define PWM's resolution; for example if ARR equals 999, you can make changes of 0.1% of duty cycle. For this tutorial, a 60Hz and 0.1% duty cycle resolution were chosen, so Tf=64e6/((1065+1)(999+1))=60.037Hz
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_11.png)
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_12.png)
+
+### GPIOs
+Two GPIO pins are needed to change rotation direction of DC motor, you can simply click a pin and set it up as an input or output. Also, you can name it with a label.
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_13.png)
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_14.png)
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_15.png)
+
+### Serial communication
+As a nucleo board was used for this tutorial, USART2 was set up by default, however Baud Rate was changed to 115200 bits/s.
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_16.png)
