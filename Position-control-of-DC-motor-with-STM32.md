@@ -65,3 +65,5 @@ As a nucleo board was used for this tutorial, USART2 was set up by default, howe
 Once you have finished setting up your board, you can generate code with _Device Configuration Tool Code Generation_ icon.
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_17.png)
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_18.png)
