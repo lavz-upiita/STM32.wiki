@@ -70,8 +70,12 @@ Now, you can see _Core_ folder, _Inc_ and _Src_ subfolders. _Inc_ has header fil
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_18.png)
 
-First, you need to add some libraries in _main.h_.
-**Note**: there are some user code sections, if you put some code outside these sections, it will be deleted when you re-generate code.
+You need to add some libraries in _main.h_. You should see that IDE _perspective_ has changed,  a perspective (in Eclipse based IDEs) is a set of windows, panes, and visuals that take up the IDE in support of a particular feature or programming mode. 
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_19.png)
+
+
+**Note**: there are some different user code sections, if you put some code outside these sections, it will be deleted when you re-generate code.
 
 ```
 /* Private includes ----------------------------------------------------------*/
@@ -81,3 +85,94 @@ First, you need to add some libraries in _main.h_.
 #include "math.h"
 /* USER CODE END Includes */
 ```
+Also, you need to start timers so add these code lines in _main.c_
+
+```
+/* USER CODE BEGIN 2 */
+HAL_TIM_Base_Start_IT(&htim6);
+HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_1 | TIM_CHANNEL_2);
+HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
+/* USER CODE END 2 */
+```
+Now, you must add code lines to file _stm32f3xx_it.c_. Here, you will put the code that will run every 1ms (because of interruption set up before).
+
+First, you need to declare some variables, like a buffer were data sent through serial communication will be stored, a variable to read encoder and another ones that will be useful to control law.
+```
+/* Private variables ---------------------------------------------------------*/
+/* USER CODE BEGIN PV */
+char serial_msg[20];
+uint8_t len_smsg;
+uint16_t encoder_cnt;
+const float dt = 1e-3;
+const float kp = 2.55, ki = 0.1, kd = 0.01;
+float t = 0.0, e = 0.0, e_ = 0.0, ie = 0.0, de = 0.0, path = 0.0, u = 0.0,
+		pos = 0.0, def = 0.0, def_ = 0.0;
+/* USER CODE END PV */
+```
+Also, you will need a function to change PWM Duty Cycle.
+```
+/* Private function prototypes -----------------------------------------------*/
+/* USER CODE BEGIN PFP */
+void PWM_ChangeDC(TIM_HandleTypeDef htim, float DC)
+{
+	if (DC > 1.0) DC = 1.0;
+	unsigned int value = 0;
+	value = (unsigned int)((htim.Init.Period+1)*DC-1);
+	htim.Instance->CCR1 = value;
+}
+/* USER CODE END PFP */
+```
+You will need to call some extern handlers.
+```
+/* USER CODE BEGIN EV */
+extern TIM_HandleTypeDef htim1;
+extern TIM_HandleTypeDef htim3;
+extern UART_HandleTypeDef huart2;
+/* USER CODE END EV */
+```
+And finally, the code that computes control every 1ms.
+```
+  /* USER CODE BEGIN TIM6_DAC1_IRQn 0 */
+	encoder_cnt = htim3.Instance->CNT;
+	pos = encoder_cnt*360.0/((float)htim3.Init.Period);	//htim3.Init.Period=36644
+
+	path = 60.0+45.0*sin(2*M_PI*t);
+
+	e = path - pos;
+	de = (e - e_)/dt;
+	def = 0.833*def_ + 0.166*de;
+	ie = ie + e*dt;
+	u = kp*e + ki*ie + kd*def;
+	u = abs(u)/12.0;
+
+	if (e > 0)
+	{
+		HAL_GPIO_WritePin(GPIOB, MA_Pin, 1);
+		HAL_GPIO_WritePin(MB_GPIO_Port, MB_Pin, 0);
+	}
+	else if (e < 0)
+	{
+		HAL_GPIO_WritePin(GPIOB, MA_Pin, 0);
+		HAL_GPIO_WritePin(MB_GPIO_Port, MB_Pin, 1);
+	}
+	else
+	{
+		HAL_GPIO_WritePin(GPIOB, MA_Pin, 1);
+		HAL_GPIO_WritePin(MB_GPIO_Port, MB_Pin, 1);
+	}
+
+	PWM_ChangeDC(htim1, u);
+
+	def_ = def;
+	e_ = e;
+	t += dt;
+
+	len_smsg = sprintf(serial_msg, "%3.4f\t%3.4f\n\r", path, pos);
+	HAL_UART_Transmit(&huart2, (uint8_t *)serial_msg, len_smsg, 1);
+  /* USER CODE END TIM6_DAC1_IRQn 0 */
+```
+
+Last but not least, you need to configure _sprintf_ function to allow work with float data type; this way will be easier send variables of interest like actual position, desired position or error signal, etc.
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_20.png)
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_21.png)
