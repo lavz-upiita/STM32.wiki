@@ -66,4 +66,18 @@ Once you have finished setting up your board, you can generate code with _Device
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_17.png)
 
+Now, you can see _Core_ folder, _Inc_ and _Src_ subfolders. _Inc_ has header files (*.h) and _Src_ has code files (*.c).
+
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_18.png)
+
+First, you need to add some libraries in _main.h_.
+**Note**: there are some user code sections, if you put some code outside these sections, it will be deleted when you re-generate code.
+
+```
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include "stdio.h"
+#include "stdlib.h"
+#include "math.h"
+/* USER CODE END Includes */
+```
