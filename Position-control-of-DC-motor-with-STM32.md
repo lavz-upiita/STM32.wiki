@@ -39,7 +39,7 @@ As is needed to create an interruption every 1ms, you need to tell STM32CubeMX t
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_9.png)
 
 ### Timer encoder mode
-Now it's time to configure timer to read encoder; for this you can choose a timer with at least two channels, or if your encoder's resolution is too high maybe a 32-bit timer is a good idea. For this example, a 360 CPR (counts per revolution) encoder and a dc gear motor (50+801/895:1 gear ratio) were used; so TIM3 ARR value is 36644 because 2\*360\*(50+801/895)=36644.3798, that means there is a resolution of 9.824e-3 degrees for output shaft.
+Now it's time to configure timer to read encoder; for this you can choose a timer with at least two channels, or if your encoder's resolution is too high maybe a 32-bit timer is a good idea. For this example, a 360 CPR (counts per revolution)[ encoder and a dc gear motor](https://www.phidgets.com/?tier=3&catid=20&pcid=17&prodid=281) (50+801/895:1 gear ratio) were used; so TIM3 ARR value is 36644 because 2\*360\*(50+801/895)=36644.3798, that means a resolution of 9.824e-3 degrees for output shaft.
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_10.png)
 
@@ -60,3 +60,8 @@ Two GPIO pins are needed to change rotation direction of DC motor, you can simpl
 As a nucleo board was used for this tutorial, USART2 was set up by default, however Baud Rate was changed to 115200 bits/s.
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_16.png)
+
+# Code generation
+Once you have finished setting up your board, you can generate code with _Device Configuration Tool Code Generation_ icon.
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_17.png)
