@@ -176,3 +176,17 @@ Last but not least, you need to configure _sprintf_ function to allow work with 
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_20.png)
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_21.png)
+
+# Running code
+
+Now you need to build your project, you can click on _Build_ icon or click Project > Build Project, you should see a console message.
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_22.png)
+
+If there are no errors, you can upload your code to board (click on _Run_).
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_23.png)
+
+Finally, you can open a serial terminal to watch data, use Arduino serial plotter or make a python script to receive and store data.
+
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_24.png)
