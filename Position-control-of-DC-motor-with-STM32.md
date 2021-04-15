@@ -25,7 +25,8 @@ Note: you should have a look to your mcu [datasheet](https://www.st.com/resource
 Now, at the _Pinout & Configuration_ tab, you need to configure peripherals. For this example, three timers are needed, first one to create a time base, second one to read a quadrature encoder and third one to generate PWM signal. Timer frequency is given by the following formula:
 
 Tf = APBx_CLK/((PSC+1)(ARR+1))
-where APBx_CLK stands for APB Bus frequency, PSC stands for prescaler and ARR stands for AutoReload Register. PSC and ARR could be 16-bit or 32-bit values, it depends on timer chosen.
+
+where APBx_CLK stands for APB Bus frequency, PSC stands for prescaler and ARR stands for AutoReload Register. PSC and ARR could be 16-bit or 32-bit values, it depends on chosen timer.
 
 ### Time base timer
 For this mcu, and many others from STM32 family, TIM6 and TIM7 are 16-bit basic timers; they are ideal to create a time base. A 1kHz time base is needed to compute every 1ms the position control (sample time); so PSC and ARR were set up as follows: Tf = 64e6/((639+1)(99+1)) = 1KHz.
@@ -96,7 +97,7 @@ HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
 ```
 Now, you must add code lines to file _stm32f3xx_it.c_. Here, you will put the code that will run every 1ms (because of interruption set up before).
 
-First, you need to declare some variables, like a buffer were data sent through serial communication will be stored, a variable to read encoder and another ones that will be useful to control law.
+You need to declare some variables, like a buffer were data sent through serial communication will be stored, a variable to read encoder and another ones that will be useful to control law.
 ```
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
@@ -176,6 +177,12 @@ Last but not least, you need to configure _sprintf_ function to allow work with 
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_20.png)
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/STM32CubeIDE_T1_21.png)
+
+You can download all project from [here](https://github.com/lavz-upiita/STM32/blob/master/PositionControl/Tutorial.zip).
+
+# Wiring
+
+For this tutorial, an h-bridge from [pololu](https://www.pololu.com/product/1451) (VNH5019) was used to power DC motor; in the following image you can see the wiring diagram.
 
 # Running code
 
