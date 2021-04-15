@@ -184,6 +184,8 @@ You can download all project from [here](https://github.com/lavz-upiita/STM32/bl
 
 For this tutorial, an h-bridge from [pololu](https://www.pololu.com/product/1451) (VNH5019) was used to power DC motor; in the following image you can see the wiring diagram.
 
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/STM32CubeIDE_T1/VNH5019_wiring.png)
+
 # Running code
 
 Now you need to build your project, you can click on _Build_ icon or click Project > Build Project, you should see a console message.
